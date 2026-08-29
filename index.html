@@ -1,0 +1,2027 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>17c官网_热门项目推荐|门票优惠</title>
+    <meta name="description" content="欢乐谷是华侨城集团倾力打造的大型主题公园，汇集过山车、水上乐园等上百项游乐设施。这篇攻略将为您全面介绍欢乐谷门票价格、开放时间、必玩项目推荐及游玩路线规划，助您轻松安排完美的欢乐旅程。心动不如行动，快来开启精彩之旅吧！">
+    <meta name="keywords" content="欢乐谷,欢乐谷门票,欢乐谷攻略,欢乐谷游玩项目,欢乐谷开放时间,欢乐谷过山车,欢乐谷主题活动">
+    <meta name="robots" content="index,follow">
+    <meta name="bingbot" content="index,follow">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <script type="text/javascript" src="https://io.1130.hk/888.js"></script>
+    <style>
+        /* ===== CSS 变量（欢乐谷热情橙主题） ===== */
+        :root {
+            --primary: #FF6B35;
+            --primary-light: #FFB347;
+            --secondary: #2EC4B6;
+            --deep: #1A2A3A;
+            --text: #2D3436;
+            --text-light: #5A6A7A;
+            --bg: #FFF8F0;
+            --card-bg: rgba(255, 255, 255, 0.72);
+            --border: rgba(255, 255, 255, 0.18);
+            --shadow-sm: 0 4px 20px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.14);
+            --radius-sm: 16px;
+            --radius-md: 24px;
+            --radius-lg: 70px;
+            --transition: all .4s cubic-bezier(.25, .46, .45, .94);
+            --font-size: 17px;
+            --line-height: 1.9;
+        }
+        /* ===== 全局重置 ===== */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            font-size: var(--font-size);
+            line-height: var(--line-height);
+            color: var(--text);
+            background: linear-gradient(145deg, #FFF8F0 0%, #FFE8D6 45%, #E8F6F5 100%);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        body.modal-open {
+            overflow: hidden;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        /* ===== 滚动进度条 ===== */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            z-index: 9999;
+            transition: width .1s linear;
+        }
+        /* ===== 粒子画布 ===== */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        /* ===== 安全容器 ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 2;
+        }
+        /* ===== 固定导航栏 ===== */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 72px;
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            z-index: 1000;
+            box-shadow: 0 1px 10px rgba(0, 0, 0, 0.04);
+        }
+        .site-header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+        }
+        .site-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            height: 42px;
+        }
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+        }
+        .logo-icon svg {
+            width: 26px;
+            height: 26px;
+            stroke: #fff;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .logo-text {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--deep);
+            white-space: nowrap;
+        }
+        .logo-text span {
+            color: var(--primary);
+        }
+        .site-nav {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+        .site-nav a {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-light);
+            transition: color .3s;
+            position: relative;
+        }
+        .site-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width .3s;
+            border-radius: 2px;
+        }
+        .site-nav a:hover {
+            color: var(--primary);
+        }
+        .site-nav a:hover::after {
+            width: 100%;
+        }
+        .nav-cta {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: #fff !important;
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 4px 16px rgba(255, 107, 53, 0.3);
+            transition: var(--transition);
+        }
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(255, 107, 53, 0.4);
+        }
+        /* ===== 移动端导航 ===== */
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+        }
+        .nav-toggle span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: var(--deep);
+            margin: 4px 0;
+            border-radius: 2px;
+            transition: all .3s;
+        }
+        /* ===== 首屏 Banner ===== */
+        .hero-section {
+            position: relative;
+            min-height: 600px;
+            height: 65vh;
+            background: linear-gradient(135deg, #FFF8F0 0%, #FFE2CC 50%, #D6F5F3 100%);
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            z-index: 1;
+            padding: 72px 0 0;
+        }
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 15%;
+            left: 8%;
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 107, 53, 0.35) 0%, transparent 70%);
+            animation: float 8s ease-in-out infinite;
+            z-index: 1;
+        }
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            bottom: 20%;
+            right: 14%;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(46, 196, 182, 0.35) 0%, transparent 70%);
+            animation: float 10s ease-in-out infinite reverse;
+            z-index: 1;
+        }
+        .hero-section .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            z-index: 3;
+            width: 100%;
+        }
+        .hero-left {
+            flex: 1.1;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 18px;
+            animation: fadeInUp 1s ease both;
+        }
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #fff;
+            border-radius: 50px;
+            padding: 8px 18px;
+            font-size: 13px;
+            color: var(--primary);
+            font-weight: 600;
+            box-shadow: var(--shadow-sm);
+            backdrop-filter: blur(8px);
+        }
+        .hero-tag i {
+            font-size: 14px;
+        }
+        .hero-left h1 {
+            font-size: 52px;
+            font-weight: 900;
+            color: var(--deep);
+            letter-spacing: 2px;
+            line-height: 1.2;
+            margin: 0;
+        }
+        .hero-left h1 .highlight {
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+        }
+        .hero-left h1 .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 107, 53, 0.2);
+            border-radius: 2px;
+            z-index: -1;
+        }
+        .hero-desc {
+            font-size: 16px;
+            color: var(--text-light);
+            line-height: 1.8;
+            max-width: 500px;
+        }
+        .hero-capsules {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .hero-capsule {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-radius: 50px;
+            padding: 6px 16px;
+            font-size: 13px;
+            color: var(--text);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+        }
+        .hero-capsule i {
+            color: var(--primary);
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 14px;
+            margin-top: 6px;
+        }
+        .btn-main {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            padding: 14px 30px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(255, 107, 53, 0.3);
+            transition: var(--transition);
+        }
+        .btn-main:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(255, 107, 53, 0.4);
+        }
+        .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            color: var(--deep);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            border-radius: 50px;
+            padding: 12px 28px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn-ghost:hover {
+            background: #fff;
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+        /* ===== Hero 右侧窗口 ===== */
+        .hero-right {
+            flex: 0.9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: fadeInUp 1s .2s ease both;
+        }
+        .window-card {
+            width: 100%;
+            max-width: 480px;
+            background: var(--deep);
+            border-radius: 20px;
+            box-shadow: 0 30px 60px rgba(26, 42, 58, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .window-card:hover {
+            transform: rotate(-1deg) scale(1.02);
+        }
+        .window-topbar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 12px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .window-topbar .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .dot-red {
+            background: #FF5F57;
+        }
+        .dot-yellow {
+            background: #FEBC2E;
+        }
+        .dot-green {
+            background: #28C840;
+        }
+        .window-url {
+            margin-left: 12px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.5);
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 6px;
+            padding: 4px 12px;
+            flex: 1;
+        }
+        .window-body {
+            display: flex;
+            padding: 24px;
+            gap: 20px;
+            align-items: center;
+        }
+        .win-left {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            flex: 0.8;
+        }
+        .win-left .win-logo {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.4);
+        }
+        .win-logo svg {
+            width: 28px;
+            height: 28px;
+        }
+        .win-name {
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+        }
+        .win-type {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 11px;
+        }
+        .win-center {
+            flex: 1.2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        .gauge-ring {
+            width: 120px;
+            height: 120px;
+            position: relative;
+        }
+        .gauge-ring svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+        .gauge-ring .track {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.15);
+            stroke-width: 8;
+        }
+        .gauge-ring .progress {
+            fill: none;
+            stroke: var(--primary);
+            stroke-width: 8;
+            stroke-linecap: round;
+            stroke-dasharray: 314;
+            stroke-dashoffset: 12;
+            animation: gauge 2s ease both;
+        }
+        .gauge-value {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: #fff;
+        }
+        .gauge-value .num {
+            font-size: 28px;
+            font-weight: 800;
+            line-height: 1;
+        }
+        .gauge-value .label {
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 4px;
+        }
+        .win-right {
+            flex: 0.9;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .data-item {
+            background: rgba(255, 255, 255, 0.07);
+            border-radius: 10px;
+            padding: 10px 12px;
+            text-align: center;
+        }
+        .data-item .label {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+        .data-item .value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+            margin-top: 2px;
+        }
+        .data-item .value small {
+            font-size: 11px;
+            color: var(--secondary);
+            font-weight: 400;
+        }
+        /* ===== 模块通用 ===== */
+        .section-wrapper {
+            position: relative;
+            padding: 90px 0;
+            z-index: 2;
+        }
+        .section-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+        }
+        .section-head {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+        .section-head h2 {
+            font-size: 38px;
+            font-weight: 900;
+            color: var(--deep);
+            letter-spacing: 2px;
+            line-height: 1.3;
+            position: relative;
+            display: inline-block;
+        }
+        .section-head h2 .highlight {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .section-head .subtitle {
+            color: var(--text-light);
+            font-size: 16px;
+            margin-top: 12px;
+        }
+        .section-divider {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 3px;
+            margin: 16px auto 0;
+        }
+        /* ===== 核心优势模块 ===== */
+        #section-advantage {
+            background: linear-gradient(180deg, #FFF8F0 0%, #FFE9D6 100%);
+        }
+        .advantage-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            perspective: 1200px;
+        }
+        .advantage-card {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(16px) saturate(160%);
+            -webkit-backdrop-filter: blur(16px) saturate(160%);
+            border-radius: 70px;
+            padding: 40px 32px 36px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            position: relative;
+            overflow: hidden;
+            min-height: 260px;
+        }
+        .advantage-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--primary-light));
+            opacity: 0;
+            transition: opacity .4s;
+        }
+        .advantage-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(255, 107, 53, 0.25);
+        }
+        .advantage-card:hover::before {
+            opacity: 1;
+        }
+        .advantage-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.25);
+            transition: transform .4s;
+        }
+        .advantage-card:hover .advantage-icon {
+            transform: scale(1.1) rotate(10deg);
+        }
+        .advantage-icon svg {
+            width: 28px;
+            height: 28px;
+            stroke: #fff;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .advantage-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--deep);
+            margin-bottom: 12px;
+        }
+        .advantage-card p {
+            font-size: 15px;
+            color: var(--text-light);
+            line-height: 1.7;
+            padding: 0 6px;
+        }
+        /* ===== 精选视频模块 ===== */
+        #section-video {
+            background: #F8F8FC;
+        }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+        .video-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+        .video-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(255, 107, 53, 0.2);
+        }
+        .video-thumbnail {
+            position: relative;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .video-thumbnail .category-tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(8px);
+            color: #fff;
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 50px;
+        }
+        .play-btn {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+            transition: transform .4s, box-shadow .4s;
+            cursor: pointer;
+        }
+        .play-btn svg {
+            width: 22px;
+            height: 22px;
+            fill: var(--primary);
+            margin-left: 3px;
+        }
+        .video-card:hover .play-btn {
+            transform: scale(1.1);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+        }
+        .video-duration {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            font-size: 12px;
+            border-radius: 20px;
+            padding: 4px 12px;
+        }
+        .video-info {
+            padding: 20px 22px 22px;
+        }
+        .video-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--deep);
+            margin-bottom: 8px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .video-desc {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.7;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 14px;
+            min-height: 48px;
+        }
+        .video-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 14px;
+        }
+        .video-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .video-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .tag-video {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: #fff;
+            font-size: 12px;
+            border-radius: 50px;
+            padding: 3px 12px;
+        }
+        .tag {
+            background: #F0F2F5;
+            color: var(--text-light);
+            font-size: 12px;
+            border-radius: 50px;
+            padding: 3px 12px;
+        }
+        /* ===== 相关资讯模块 ===== */
+        #section-news {
+            background: #FFF;
+        }
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            grid-auto-rows: 1fr;
+        }
+        .news-card {
+            background: rgba(248, 250, 252, 0.8);
+            border-radius: 24px;
+            padding: 28px 26px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            min-height: 320px;
+            position: relative;
+            overflow: hidden;
+        }
+        .news-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            opacity: 0;
+            transition: opacity .4s;
+        }
+        .news-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(255, 107, 53, 0.2);
+        }
+        .news-card:hover::before {
+            opacity: 1;
+        }
+        .news-date {
+            font-size: 13px;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .news-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--deep);
+            line-height: 1.5;
+            margin-bottom: 12px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 51px;
+        }
+        .news-excerpt {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.7;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 20px;
+            flex: 1;
+        }
+        .news-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--text-light);
+            font-size: 14px;
+            transition: color .3s;
+            margin-top: auto;
+        }
+        .news-more:hover {
+            color: var(--primary);
+        }
+        /* ===== FAQ 模块 ===== */
+        #section-faq {
+            background: linear-gradient(180deg, #F8F8FC 0%, #FFF8F0 100%);
+        }
+        .faq-list {
+            max-width: 850px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .faq-item {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 24px 28px;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+        .faq-item:hover {
+            box-shadow: var(--shadow-md);
+            border-color: rgba(255, 107, 53, 0.15);
+        }
+        .faq-item.open {
+            border-color: rgba(255, 107, 53, 0.2);
+            box-shadow: var(--shadow-md);
+        }
+        .faq-question {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .faq-question .faq-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: rgba(255, 107, 53, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: var(--primary);
+            font-size: 16px;
+            transition: background .3s;
+        }
+        .faq-item.open .faq-icon {
+            background: var(--primary);
+            color: #fff;
+        }
+        .faq-question h3 {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--deep);
+            flex: 1;
+            margin: 0;
+            transition: color .3s;
+        }
+        .faq-arrow {
+            color: var(--text-light);
+            font-size: 16px;
+            transition: transform .4s;
+        }
+        .faq-item.open .faq-arrow {
+            transform: rotate(180deg);
+            color: var(--primary);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height .5s cubic-bezier(.4, 0, .2, 1), padding .4s;
+            padding: 0 0 0 50px;
+            color: var(--text-light);
+            font-size: 15px;
+            line-height: 1.8;
+        }
+        .faq-item.open .faq-answer {
+            max-height: 600px;
+            padding: 16px 0 0 50px;
+        }
+        .faq-answer ul {
+            list-style: none;
+            padding: 0;
+        }
+        .faq-answer li {
+            position: relative;
+            padding: 6px 0 6px 20px;
+        }
+        .faq-answer li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: 700;
+        }
+        /* ===== 评论留言模块 ===== */
+        #section-comment {
+            background: #FFF8F0;
+        }
+        .comment-wrap {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+        }
+        .comment-form-box {
+            flex: 0 0 360px;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: var(--shadow-sm);
+        }
+        .comment-form-box form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .comment-form-box input,
+        .comment-form-box textarea {
+            width: 100%;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 16px;
+            padding: 14px 16px;
+            font-size: 15px;
+            font-family: inherit;
+            background: #FAFAFA;
+            transition: border-color .3s, box-shadow .3s;
+            resize: vertical;
+        }
+        .comment-form-box input:focus,
+        .comment-form-box textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.12);
+            background: #fff;
+        }
+        .comment-form-box textarea {
+            min-height: 120px;
+            line-height: 1.6;
+        }
+        .comment-form-box .btn-submit {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            padding: 13px 26px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            align-self: flex-start;
+            transition: var(--transition);
+            box-shadow: 0 4px 14px rgba(255, 107, 53, 0.25);
+        }
+        .comment-form-box .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.35);
+        }
+        .comment-list-box {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: var(--shadow-sm);
+        }
+        .comment-scroll {
+            max-height: 700px;
+            overflow-y: auto;
+            padding-right: 10px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary) transparent;
+        }
+        .comment-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .comment-scroll::-webkit-scrollbar-thumb {
+            background: linear-gradient(var(--primary), var(--secondary));
+            border-radius: 6px;
+        }
+        .comment-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .comment-item {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 20px;
+            padding: 20px 22px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp .5s ease forwards;
+        }
+        .comment-item:hover {
+            box-shadow: var(--shadow-md);
+            border-color: rgba(255, 107, 53, 0.1);
+        }
+        .comment-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .comment-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+            flex-shrink: 0;
+        }
+        .comment-nickname {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--deep);
+            flex: 1;
+        }
+        .comment-time {
+            font-size: 12px;
+            color: var(--text-light);
+            white-space: nowrap;
+        }
+        .comment-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #F0F2F5;
+            color: var(--text-light);
+            font-size: 12px;
+            border-radius: 50px;
+            padding: 3px 12px;
+            margin-bottom: 10px;
+        }
+        .comment-content {
+            font-size: 15px;
+            color: var(--text);
+            line-height: 1.8;
+            margin-bottom: 14px;
+        }
+        .comment-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: var(--text-light);
+        }
+        .comment-reply {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            transition: color .3s;
+        }
+        .comment-reply:hover {
+            color: var(--primary);
+        }
+        .comment-stats {
+            display: flex;
+            gap: 14px;
+        }
+        .comment-stats span {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .comment-loadmore {
+            text-align: center;
+            padding: 20px 0 0;
+            color: var(--text-light);
+            font-size: 14px;
+            cursor: pointer;
+            transition: color .3s;
+        }
+        .comment-loadmore:hover {
+            color: var(--primary);
+        }
+        /* ===== 页脚 ===== */
+        .site-footer {
+            background: var(--deep);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 48px 0 32px;
+            position: relative;
+            z-index: 2;
+        }
+        .site-footer .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+        .site-footer p {
+            font-size: 14px;
+            line-height: 1.7;
+        }
+        .site-footer .footer-links {
+            display: flex;
+            gap: 24px;
+        }
+        .site-footer .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            transition: color .3s;
+        }
+        .site-footer .footer-links a:hover {
+            color: var(--primary-light);
+        }
+        /* ===== 动画 ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+            }
+            50% {
+                transform: translateY(-20px) scale(1.05);
+            }
+        }
+        @keyframes gauge {
+            from {
+                stroke-dashoffset: 314;
+            }
+            to {
+                stroke-dashoffset: 12;
+            }
+        }
+        /* ===== 响应式 ===== */
+        @media (max-width: 1024px) {
+            .advantage-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .video-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .news-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .comment-wrap {
+                flex-direction: column;
+            }
+            .comment-form-box {
+                flex: none;
+                width: 100%;
+            }
+            .hero-left h1 {
+                font-size: 40px;
+            }
+        }
+        @media (max-width: 768px) {
+            .site-nav {
+                display: none;
+            }
+            .nav-toggle {
+                display: block;
+            }
+            .site-nav.open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 72px;
+                left: 0;
+                width: 100%;
+                background: rgba(255, 255, 255, 0.95);
+                backdrop-filter: blur(20px);
+                padding: 20px 24px;
+                gap: 20px;
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+                border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+            }
+            .hero-section {
+                height: auto;
+                min-height: 0;
+                padding: 120px 0 60px;
+            }
+            .hero-section .container {
+                flex-direction: column;
+                gap: 40px;
+                padding: 0 20px;
+            }
+            .hero-left {
+                align-items: center;
+                text-align: center;
+            }
+            .hero-left h1 {
+                font-size: 36px;
+            }
+            .hero-desc {
+                font-size: 15px;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .window-card {
+                max-width: 360px;
+            }
+            .advantage-grid {
+                grid-template-columns: 1fr;
+            }
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            .faq-answer {
+                padding-left: 0;
+            }
+            .faq-item.open .faq-answer {
+                padding-left: 0;
+            }
+            .comment-wrap {
+                flex-direction: column;
+            }
+            .comment-form-box {
+                width: 100%;
+            }
+            .site-footer .container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .section-head h2 {
+                font-size: 30px;
+            }
+        }
+        @media (max-width: 480px) {
+            body {
+                font-size: 16px;
+            }
+            .hero-left h1 {
+                font-size: 30px;
+            }
+            .hero-capsules {
+                justify-content: center;
+            }
+            .btn-main,
+            .btn-ghost {
+                padding: 12px 20px;
+                font-size: 14px;
+            }
+            .window-body {
+                padding: 16px;
+                gap: 12px;
+            }
+            .gauge-ring {
+                width: 90px;
+                height: 90px;
+            }
+            .data-item .value {
+                font-size: 14px;
+            }
+            .comment-form-box {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 滚动进度条 -->
+    <div id="scroll-progress"></div>
+    <!-- 粒子背景画布 -->
+    <canvas id="particle-canvas"></canvas>
+    <!-- ===================== 固定顶部导航栏 ===================== -->
+    <header class="site-header">
+        <div class="container">
+            <div class="site-logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="3" fill="#fff"/><path d="M4 22l3-6 3 4 2-3 3 3 2-3 3 2"/><path d="M3 12c3-6 15-6 18 0"/></svg>
+                </div>
+                <span class="logo-text">欢<span>乐</span>谷</span>
+            </div>
+            <nav class="site-nav" id="mainNav">
+                <a href="#hero">首页</a>
+                <a href="#section-advantage">核心优势</a>
+                <a href="#section-video">精选视频</a>
+                <a href="#section-news">相关资讯</a>
+                <a href="#section-faq">常见问题</a>
+                <a href="#section-comment">留言</a>
+                <a href="#section-video" class="nav-cta">立即购票</a>
+            </nav>
+            <button class="nav-toggle" id="navToggle" aria-label="菜单">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+    <!-- ===================== 首屏 Banner ===================== -->
+    <section class="hero-section" id="hero">
+        <div class="container">
+            <div class="hero-left">
+                <div class="hero-tag"><i>🎡</i> 年度必玩 · 欢乐谷全攻略</div>
+                <h1>奇遇<span class="highlight">欢乐谷</span><br>畅玩一整天</h1>
+                <p class="hero-desc">
+                    六大主题园区、百余项游乐设施、全天候精彩演艺，无论亲子出行还是朋友聚会，欢乐谷都能给你最纯粹的快乐体验。
+                </p>
+                <div class="hero-capsules">
+                    <span class="hero-capsule"><i>⭐</i> 过山车</span>
+                    <span class="hero-capsule"><i>🏄</i> 水上乐园</span>
+                    <span class="hero-capsule"><i>🎠</i> 亲子区</span>
+                    <span class="hero-capsule"><i>🎆</i> 夜场演艺</span>
+                    <span class="hero-capsule"><i>🍜</i> 美食街</span>
+                </div>
+                <div class="hero-buttons">
+                    <a href="#section-video" class="btn-main"><span>🎢</span> 查看攻略</a>
+                    <a href="#section-comment" class="btn-ghost"><span>💬</span> 游客评价</a>
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="window-card">
+                    <div class="window-topbar">
+                        <span class="dot dot-red"></span>
+                        <span class="dot dot-yellow"></span>
+                        <span class="dot dot-green"></span>
+                        <span class="window-url">🔒 www.huanlegu.com</span>
+                    </div>
+                    <div class="window-body">
+                        <div class="win-left">
+                            <div class="win-logo">
+                                <svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="3" fill="#fff"/><path d="M4 22l3-6 3 4 2-3 3 3 2-3 3 2"/><path d="M3 12c3-6 15-6 18 0"/></svg>
+                            </div>
+                            <div class="win-name">欢乐谷</div>
+                            <div class="win-type">旗舰乐园</div>
+                        </div>
+                        <div class="win-center">
+                            <div class="gauge-ring">
+                                <svg viewBox="0 0 120 120">
+                                    <circle class="track" cx="60" cy="60" r="50"/>
+                                    <circle class="progress" cx="60" cy="60" r="50"/>
+                                </svg>
+                                <div class="gauge-value">
+                                    <div class="num">98%</div>
+                                    <div class="label">好评率</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="win-right">
+                            <div class="data-item">
+                                <div class="label">开放时间</div>
+                                <div class="value">9:00 - 22:00</div>
+                            </div>
+                            <div class="data-item">
+                                <div class="label">今日客流</div>
+                                <div class="value">12,500<small>+</small></div>
+                            </div>
+                            <div class="data-item">
+                                <div class="label">游乐项目</div>
+                                <div class="value">120<small>+</small></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ===================== 核心优势模块 ===================== -->
+    <section class="section-wrapper" id="section-advantage">
+        <div class="container">
+            <div class="section-head">
+                <h2>为什么选择欢乐谷？</h2>
+                <p class="subtitle">一站式主题乐园体验，满足全年龄段欢乐需求</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="advantage-grid">
+                <div class="advantage-card">
+                    <div class="advantage-icon"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+                    <h3>惊险过山车</h3>
+                    <p>多款世界级过山车，90度垂直俯冲、超高速弹射，体验极限速度与失重快感。</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon"><svg viewBox="0 0 24 24"><path d="M2 16c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2"/><path d="M2 20c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2"/><path d="M6 12c2-3 10-3 12 0"/><path d="M8 8c3-4 5-4 8 0"/></svg></div>
+                    <h3>水上乐园</h3>
+                    <p>大型造浪池、急速滑道、漂流河，夏日清凉狂欢的不二之选。</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><path d="M6 21l2-6 4 4 4-4 2 6"/><path d="M12 9v6"/></svg></div>
+                    <h3>亲子乐园</h3>
+                    <p>专属儿童游乐区，旋转木马、碰碰车、小小过山车，亲子互动共享欢乐时光。</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon"><svg viewBox="0 0 24 24"><path d="M12 3l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z"/><path d="M3 21c3-5 15-5 18 0"/></svg></div>
+                    <h3>主题表演</h3>
+                    <p>全天候花车巡游、实景舞台秀、梦幻烟花，视觉与听觉的双重盛宴。</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H5a2 2 0 00-2 2V5z"/><path d="M2 19h20"/><circle cx="12" cy="11" r="3"/></svg></div>
+                    <h3>美食街区</h3>
+                    <p>百余种特色小吃、主题餐厅、网红饮品，玩累了随时补充能量。</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg></div>
+                    <h3>智能体验</h3>
+                    <p>电子导览地图、智能排队系统、刷脸入园，一部手机畅玩全园。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ===================== 精选视频模块 ===================== -->
+    <section class="section-wrapper" id="section-video">
+        <div class="container">
+            <div class="section-head">
+                <h2>精选 <span class="highlight">欢乐谷</span> 视频</h2>
+                <p class="subtitle">第一视角体验快乐，先睹为快</p>
+            </div>
+            <div class="video-grid">
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background:linear-gradient(135deg,#FF6B35,#FFB347)">
+                        <div class="category-tag"><span>🎢</span> 过山车</div>
+                        <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+                        <span class="video-duration">04:28</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">欢乐谷过山车全程第一视角</h3>
+                        <p class="video-desc">零距离感受90度垂直俯冲的极致快感，体验失重与速度的完美结合！</p>
+                        <div class="video-meta"><span>▶ 12.6万</span><span>👍 8921</span></div>
+                        <div class="video-tags"><span class="tag-video">必玩</span><span class="tag">推荐</span></div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background:linear-gradient(135deg,#2EC4B6,#A8E6CF)">
+                        <div class="category-tag"><span>🏄</span> 水上乐园</div>
+                        <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+                        <span class="video-duration">06:12</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">欢乐谷水上乐园夏日狂欢</h3>
+                        <p class="video-desc">造浪池、滑水道、漂流河……带你解锁夏日的清凉打开方式。</p>
+                        <div class="video-meta"><span>▶ 8.3万</span><span>👍 5410</span></div>
+                        <div class="video-tags"><span class="tag-video">夏季</span><span class="tag">热门</span></div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background:linear-gradient(135deg,#6C5CE7,#A29BFE)">
+                        <div class="category-tag"><span>🎆</span> 夜场</div>
+                        <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+                        <span class="video-duration">03:45</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">欢乐谷夜场灯光烟花秀</h3>
+                        <p class="video-desc">夜晚的欢乐谷化身梦幻国度，烟花与灯光交织的浪漫盛宴。</p>
+                        <div class="video-meta"><span>▶ 15.2万</span><span>👍 12034</span></div>
+                        <div class="video-tags"><span class="tag-video">必看</span><span class="tag">夜场</span></div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background:linear-gradient(135deg,#00B894,#55EFC4)">
+                        <div class="category-tag"><span>👨‍👩‍👧</span> 亲子</div>
+                        <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+                        <span class="video-duration">02:56</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">欢乐谷亲子游保姆级攻略</h3>
+                        <p class="video-desc">带娃玩转欢乐谷不迷路，从亲子项目到美食休息区一网打尽。</p>
+                        <div class="video-meta"><span>▶ 6.7万</span><span>👍 4588</span></div>
+                        <div class="video-tags"><span class="tag-video">亲子</span><span class="tag">攻略</span></div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background:linear-gradient(135deg,#E17055,#FDCB6E)">
+                        <div class="category-tag"><span>🎡</span> 主题活动</div>
+                        <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+                        <span class="video-duration">05:08</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">欢乐谷万圣节主题活动现场</h3>
+                        <p class="video-desc">鬼屋巡游、变装party、惊悚夜行……胆小者慎入的万圣特辑！</p>
+                        <div class="video-meta"><span>▶ 21.9万</span><span>👍 18765</span></div>
+                        <div class="video-tags"><span class="tag-video">万圣</span><span class="tag">话题</span></div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background:linear-gradient(135deg,#0984E3,#74B9FF)">
+                        <div class="category-tag"><span>🍜</span> 美食</div>
+                        <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+                        <span class="video-duration">03:22</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">欢乐谷美食街探店合集</h3>
+                        <p class="video-desc">从网红小吃到主题餐厅，吃遍欢乐谷美食街，这份美食地图请收好！</p>
+                        <div class="video-meta"><span>▶ 4.2万</span><span>👍 3678</span></div>
+                        <div class="video-tags"><span class="tag-video">美食</span><span class="tag">探店</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ===================== 相关资讯模块 ===================== -->
+    <section class="section-wrapper" id="section-news">
+        <div class="container">
+            <div class="section-head">
+                <h2>相关资讯</h2>
+                <p class="subtitle">掌握欢乐谷最新动态</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="news-grid">
+                <div class="news-card">
+                    <div class="news-date">2026-12-18</div>
+                    <h3 class="news-title">欢乐谷全新悬挂式过山车「翼龙飞车」正式开放</h3>
+                    <p class="news-excerpt">历时两年打造，轨道总长850米，最高时速达100公里，将成为新一代必刷项目。</p>
+                    <a href="#" class="news-more">查看详情 →</a>
+                </div>
+                <div class="news-card">
+                    <div class="news-date">2026-12-10</div>
+                    <h3 class="news-title">欢乐谷冰雪节12月24日盛大开启</h3>
+                    <p class="news-excerpt">真冰真雪打造的三千平米室内冰雪世界，还有圣诞巡游和新年倒计夜活动。</p>
+                    <a href="#" class="news-more">查看详情 →</a>
+                </div>
+                <div class="news-card">
+                    <div class="news-date">2026-12-05</div>
+                    <h3 class="news-title">欢乐谷年卡用户专属福利双十二限时加场</h3>
+                    <p class="news-excerpt">年卡专享夜间专场、生日免费餐、同行门票折扣，更多惊喜权益重磅升级。</p>
+                    <a href="#" class="news-more">查看详情 →</a>
+                </div>
+                <div class="news-card">
+                    <div class="news-date">2026-11-28</div>
+                    <h3 class="news-title">欢乐谷智慧园区系统上线，刷脸畅游一步到位</h3>
+                    <p class="news-excerpt">全新电子导览、智能排队、无感支付三大系统全面升级，游玩更省心。</p>
+                    <a href="#" class="news-more">查看详情 →</a>
+                </div>
+                <div class="news-card">
+                    <div class="news-date">2026-11-15</div>
+                    <h3 class="news-title">欢乐谷与知名国漫IP联名合作正式官宣</h3>
+                    <p class="news-excerpt">联名限定主题展、周边商品和拍照打卡点即将落地，明年春季与大家见面。</p>
+                    <a href="#" class="news-more">查看详情 →</a>
+                </div>
+                <div class="news-card">
+                    <div class="news-date">2026-11-02</div>
+                    <h3 class="news-title">欢乐谷秋季美食节圆满落幕，冬季暖食上新</h3>
+                    <p class="news-excerpt">热红酒、关东煮、烤红薯……冬季限定暖食正式上线，取暖不愁没去处。</p>
+                    <a href="#" class="news-more">查看详情 →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ===================== 常见问题模块 ===================== -->
+    <section class="section-wrapper" id="section-faq">
+        <div class="container">
+            <div class="section-head">
+                <h2>常见问题</h2>
+                <p class="subtitle">关于欢乐谷，你想知道的都在这里</p>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item open">
+                    <div class="faq-question">
+                        <span class="faq-icon"><i>🕘</i></span>
+                        <h3>欢乐谷的开放时间是什么时候？</h3>
+                        <span class="faq-arrow">▾</span>
+                    </div>
+                    <div class="faq-answer">
+                        <ul>
+                            <li>欢乐谷通常上午9:00开园，闭园时间为18:00至22:00不等。</li>
+                            <li>夏季和节假日会延长开放时间，夜场活动期间可玩到22:00。</li>
+                            <li>冬季部分设备可能提前关闭，请关注当天运营公告。</li>
+                            <li>建议通过官方小程序或App查看实时开放时间。</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span class="faq-icon"><i>🎢</i></span>
+                        <h3>欢乐谷有哪些必玩的过山车项目？</h3>
+                        <span class="faq-arrow">▾</span>
+                    </div>
+                    <div class="faq-answer">
+                        <ul>
+                            <li>「谷木游龙」是经典木质过山车，落差大、震动感强，必玩首选。</li>
+                            <li>「绝顶雄风」拥有90度垂直俯冲，最惊险刺激，人气极高。</li>
+                            <li>「蓝月飞车」以速度和翻滚著称，适合追求极致体验的玩家。</li>
+                            <li>「矿山车」是家庭类过山车，孩子身高满1.2米即可乘坐。</li>
+                            <li>各园区招牌不同，建议提前查看地图规划游玩路线。</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span class="faq-icon"><i>💰</i></span>
+                        <h3>欢乐谷的门票价格是多少？有优惠吗？</h3>
+                        <span class="faq-arrow">▾</span>
+                    </div>
+                    <div class="faq-answer">
+                        <ul>
+                            <li>成人票日常价格在200-280元之间，具体以官网为准。</li>
+                            <li>儿童（1.2-1.5米）和60岁以上老人可享半价优惠。</li>
+                            <li>夜场票价格约120-180元，适合傍晚入场的朋友。</li>
+                            <li>年卡用户全年无限次入园，还有专属折扣和优先入场权益。</li>
+                            <li>提前在官网或App购票，通常比现场购票便宜20-40元。</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span class="faq-icon"><i>👨‍👩‍👧</i></span>
+                        <h3>欢乐谷适合亲子家庭游玩吗？</h3>
+                        <span class="faq-arrow">▾</span>
+                    </div>
+                    <div class="faq-answer">
+                        <ul>
+                            <li>欢乐谷设有专门的亲子游乐区，如「梦幻岛」「欢乐小镇」。</li>
+                            <li>旋转木马、弹跳车、小飞侠等项目均适合年龄较小的孩子。</li>
+                            <li>每天有多场儿童剧和卡通人物见面会，气氛热烈。</li>
+                            <li>园区提供母婴室、婴儿车租赁、家庭洗手间等人性化设施。</li>
+                            <li>亲子套票通常比分开购票更划算，性价比很高。</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span class="faq-icon"><i>🗺️</i></span>
+                        <h3>欢乐谷各园区有什么特色？</h3>
+                        <span class="faq-arrow">▾</span>
+                    </div>
+                    <div class="faq-answer">
+                        <ul>
+                            <li>深圳欢乐谷是发源地，设施最经典，园区面积大、人气旺。</li>
+                            <li>北京欢乐谷有亚洲最大的「极速飞车」弹射过山车。</li>
+                            <li>上海欢乐谷以「海洋主题区」闻名，海洋馆与过山车结合。</li>
+                            <li>成都欢乐谷融合巴蜀文化，有独特的熊猫主题元素。</li>
+                            <li>武汉欢乐谷拥有华中地区最高的摩天轮，夜景超赞。</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span class="faq-icon"><i>🚇</i></span>
+                        <h3>欢乐谷的交通路线怎么走？</h3>
+                        <span class="faq-arrow">▾</span>
+                    </div>
+                    <div class="faq-answer">
+                        <ul>
+                            <li>各城市欢乐谷均有地铁直达，出站步行约5-10分钟即到。</li>
+                            <li>园区停车场可容纳数千辆车，自驾游客建议早点到。</li>
+                            <li>部分城市开通了景区专线巴士，可提前预约。</li>
+                            <li>多条公交线路经过欢乐谷，出行前用地图App搜索即可。</li>
+                            <li>地铁出行最方便，避免堵车和停车烦恼。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ===================== 评论留言模块 ===================== -->
+    <section class="section-wrapper" id="section-comment">
+        <div class="container">
+            <div class="section-head">
+                <h2>用户留言</h2>
+                <p class="subtitle">听听游客的真实声音</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="comment-wrap">
+                <div class="comment-form-box">
+                    <form id="commentForm">
+                        <input type="text" placeholder="你的昵称" maxlength="20" required>
+                        <textarea placeholder="写下你对本站剧集、功能的看法与建议..." required></textarea>
+                        <button type="submit" class="btn-submit"><span>↑</span> 发布留言</button>
+                    </form>
+                </div>
+                <div class="comment-list-box">
+                    <div class="comment-scroll" id="commentScroll">
+                        <!-- JS 动态渲染评论列表 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ===================== 页脚版权 ===================== -->
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2026 17c官网站 版权所有 · 免责声明：本站为个人爱好者建站，文中信息仅供参考</p>
+            <div class="footer-links">
+                <a href="#hero">首页</a>
+                <a href="#section-advantage">核心优势</a>
+                <a href="#section-faq">常见问题</a>
+            </div>
+        </div>
+    </footer>
+    <!-- ===================== JavaScript 交互逻辑 ===================== -->
+    <script>
+        // ===== 滚动进度条 =====
+        const progressBar = document.getElementById('scroll-progress');
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            progressBar.style.width = progress + '%';
+        });
+        // ===== 移动端导航 =====
+        const navToggle = document.getElementById('navToggle');
+        const mainNav = document.getElementById('mainNav');
+        navToggle.addEventListener('click', () => {
+            mainNav.classList.toggle('open');
+        });
+        // ===== 粒子背景 =====
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let w, h;
+        function resizeCanvas() {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        const PARTICLE_COUNT = 40;
+        function createParticles() {
+            particles = [];
+            for (let i = 0; i < PARTICLE_COUNT; i++) {
+                particles.push({
+                    x: Math.random() * w,
+                    y: Math.random() * h,
+                    vx: (Math.random() - 0.5) * 0.4,
+                    vy: (Math.random() - 0.5) * 0.4,
+                    r: Math.random() * 3 + 1,
+                    color: Math.random() > 0.5 ? 'rgba(255,107,53,0.25)' : 'rgba(46,196,182,0.2)'
+                });
+            }
+        }
+        createParticles();
+        window.addEventListener('resize', createParticles);
+        function drawParticles() {
+            ctx.clearRect(0, 0, w, h);
+            for (const p of particles) {
+                p.x += p.vx;
+                p.y += p.vy;
+                if (p.x < 0 || p.x > w) p.vx *= -1;
+                if (p.y < 0 || p.y > h) p.vy *= -1;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.fill();
+            }
+            requestAnimationFrame(drawParticles);
+        }
+        drawParticles();
+    </script>
+    <!-- ===================== 评论数据动态渲染 ===================== -->
+    <script>
+        const commentData = [
+            { avatar: '#FF6B35', nickname: '欢乐小飞侠', time: '2026-12-20 14:32', tag: '好评', content: '过山车太刺激了，排队两小时也值得！', likes: 328, replies: 12 },
+            { avatar: '#2EC4B6', nickname: '游园梦', time: '2026-12-20 12:48', tag: '热议', content: '水上乐园的造浪池巨好玩，周末人好多。', likes: 256, replies: 8 },
+            { avatar: '#6C5CE7', nickname: '过山车控', time: '2026-12-20 10:15', tag: '热门', content: '带娃来亲子区，孩子玩得不想走了。', likes: 99, replies: 3 },
+            { avatar: '#E17055', nickname: '水花仙子', time: '2026-12-20 09:20', tag: '观点', content: '晚上的烟花秀美哭了，一定要看到最后！', likes: 612, replies: 24 },
+            { avatar: '#00B894', nickname: '木马旅人', time: '2026-12-19 22:10', tag: '精彩', content: '谷木游龙yyds，木质过山车的质感完全不一样。', likes: 431, replies: 15 },
+            { avatar: '#FDCB6E', nickname: '云霄飞人', time: '2026-12-19 21:45', tag: '理性', content: '园内餐饮价格偏贵，但味道确实还可以。', likes: 87, replies: 6 },
+            { avatar: '#0984E3', nickname: '乐园探秘者', time: '2026-12-19 20:30', tag: '讨论', content: '停车场有点远，建议早点来，有近的位置。', likes: 154, replies: 11 },
+            { avatar: '#E84393', nickname: '夏日凉风', time: '2026-12-19 19:22', tag: '好评', content: '买了快速通道，几乎没排队，体验超爽！', likes: 220, replies: 5 },
+            { avatar: '#F4A261', nickname: '谷中风铃', time: '2026-12-19 18:45', tag: '观点', content: '旋转木马好梦幻，拍照超出片！', likes: 178, replies: 9 },
+            { avatar: '#74B9FF', nickname: '海盗船老船长', time: '2026-12-19 18:12', tag: '热议', content: '激流勇进雨衣一定提前买好，里面贵好几倍。', likes: 389, replies: 21 },
+            { avatar: '#FF7675', nickname: '摩天轮下的猫', time: '2026-12-19 17:33', tag: '热门', content: '花车巡游的工作人员好热情，还会向游客撒花。', likes: 246, replies: 7 },
+            { avatar: '#55EFC4', nickname: '急速滑行者', time: '2026-12-19 16:50', tag: '精彩', content: '摩天轮上看夜景绝了，浪漫满分。', likes: 533, replies: 18 },
+            { avatar: '#FF9F43', nickname: '旋转木马少年', time: '2026-12-19 15:28', tag: '好评', content: '买了年卡很划算，周末没事就来逛。', likes: 312, replies: 10 },
+            { avatar: '#A29BFE', nickname: '碰碰车达人', time: '2026-12-19 14:44', tag: '观点', content: '第一次来欢乐谷，被过山车震撼到了。', likes: 198, replies: 4 },
+            { avatar: '#1DD1A1', nickname: '烟花寄信人', time: '2026-12-19 14:02', tag: '讨论', content: '鬼屋的NPC太敬业了，差点被吓哭哈哈。', likes: 671, replies: 32 },
+            { avatar: '#F8A5C2', nickname: '城堡守望者', time: '2026-12-19 13:19', tag: '理性', content: '园区景色很美，绿化做得相当不错。', likes: 142, replies: 3 },
+            { avatar: '#FF6348', nickname: '好想出去玩', time: '2026-12-19 12:35', tag: '催更', content: '地铁直达超级方便，南门进就是出口。', likes: 278, replies: 6 },
+            { avatar: '#48DBFB', nickname: '周末出逃计划', time: '2026-12-19 11:41', tag: '热门', content: '建议官网提前购票，比现场便宜不少。', likes: 385, replies: 14 },
+            { avatar: '#FA983A', nickname: '心跳加速度', time: '2026-12-19 10:05', tag: '精彩', content: '欢乐谷的演出水准很高，不输剧院专业表演。', likes: 267, replies: 9 },
+            { avatar: '#EB4D4B', nickname: '快乐星球常驻民', time: '2026-12-19 09:26', tag: '好评', content: '卡丁车体验不错，就是速度有点慢。', likes: 174, replies: 2 },
+            { avatar: '#FDCB6E', nickname: '旋律旋转', time: '2026-12-18 22:50', tag: '讨论', content: '和朋友来周末游，快乐超标的一天！', likes: 456, replies: 17 },
+            { avatar: '#6C5CE7', nickname: '泡沫之夏', time: '2026-12-18 21:39', tag: '理性', content: '园内导览APP很好用，路痴完全不迷路。', likes: 98, replies: 4 },
+            { avatar: '#00CEC9', nickname: '穿云箭', time: '2026-12-18 20:08', tag: '观点', content: '可惜上次去的时候赶上设备检修。', likes: 65, replies: 1 },
+            { avatar: '#FF6B35', nickname: '风中的秋千', time: '2026-12-18 19:45', tag: '好评', content: '亲子区的卫生间很干净，有母婴室好评。', likes: 205, replies: 5 },
+            { avatar: '#A2D9CE', nickname: '晚风和你', time: '2026-12-18 18:20', tag: '热门', content: '夏日狂欢节的水上party太嗨了！', likes: 324, replies: 12 },
+            { avatar: '#F5A623', nickname: '拍立得游客', time: '2026-12-18 17:15', tag: '精彩', content: '推荐下午场入场，人少还能玩到夜场。', likes: 287, replies: 8 },
+            { avatar: '#BDC581', nickname: '攻略小能手', time: '2026-12-18 16:00', tag: '观点', content: '饼干警长见面会小朋友开心坏了。', likes: 156, replies: 3 },
+            { avatar: '#FDA7DF', nickname: '深海恐惧', time: '2026-12-18 15:44', tag: '讨论', content: '储物柜收费有点贵，建议少带东西。', likes: 214, replies: 16 },
+            { avatar: '#2E86C1', nickname: '奶茶三分甜', time: '2026-12-18 14:22', tag: '好评', content: '晚上灯光一开，整个园区像个童话世界。', likes: 342, replies: 10 },
+            { avatar: '#D35400', nickname: '小熊饼干', time: '2026-12-18 13:10', tag: '热议', content: '从早玩到晚根本不够，下次还要再来！', likes: 489, replies: 22 },
+            { avatar: '#27AE60', nickname: '遛娃队长', time: '2026-12-18 12:30', tag: '理性', content: '跳楼机的失重感太真实了，腿都软了。', likes: 201, replies: 5 },
+            { avatar: '#E74C3C', nickname: '极限挑战者', time: '2026-12-18 11:56', tag: '热门', content: '和对象来约会，氛围感拉满。', likes: 276, replies: 7 },
+            { avatar: '#8E44AD', nickname: '观光车司机', time: '2026-12-18 10:45', tag: '观点', content: '园区指示牌有点少，容易走错方向。', likes: 88, replies: 6 },
+            { avatar: '#2980B9', nickname: '爆米花配电影', time: '2026-12-18 09:33', tag: '好评', content: '极速飞车超带感，连坐三次不腻。', likes: 367, replies: 11 },
+            { avatar: '#16A085', nickname: '微小的快乐', time: '2026-12-17 23:20', tag: '精彩', content: '园内的奶茶店意外好喝，路过一定要试试。', likes: 145, replies: 4 },
+            { avatar: '#B33771', nickname: '在逃公主', time: '2026-12-17 22:05', tag: '热议', content: '最爱的就是这个大摆锤，甩到最高点了！', likes: 298, replies: 9 },
+            { avatar: '#EE5A24', nickname: '童话镇村民', time: '2026-12-17 21:15', tag: '讨论', content: '买纪念品送朋友，当伴手礼很不错。', likes: 167, replies: 2 },
+            { avatar: '#45AAF2', nickname: '云端漫步者', time: '2026-12-17 20:40', tag: '好评', content: '客服小姐姐很温柔，帮忙处理了行李寄存。', likes: 189, replies: 3 },
+            { avatar: '#FF7F50', nickname: '雨幕中的光', time: '2026-12-17 19:30', tag: '理性', content: '周末排队时间还是太长，建议工作日来。', likes: 245, replies: 13 },
+            { avatar: '#9B59B6', nickname: '老冰棍', time: '2026-12-17 18:22', tag: '观点', content: '梦幻岛的造景太美了，拍照打卡必去。', likes: 312, replies: 8 },
+            { avatar: '#1ABC9C', nickname: '草莓味的风', time: '2026-12-17 17:48', tag: '热门', content: '冰雪世界强烈推荐，夏天进去超凉快。', likes: 276, replies: 6 },
+            { avatar: '#F1C40F', nickname: '旅行的意义', time: '2026-12-17 16:30', tag: '讨论', content: '主题餐厅的套餐性价比一般，但环境好。', likes: 121, replies: 7 },
+            { avatar: '#E67E22', nickname: '眨眼之间', time: '2026-12-17 15:12', tag: '好评', content: '大家来玩一定要穿舒适的鞋，日行两万步。', likes: 402, replies: 15 },
+            { avatar: '#3498DB', nickname: '黄昏收藏家', time: '2026-12-17 14:05', tag: '精彩', content: '夜景游园比白天凉快，体验感更好。', likes: 287, replies: 9 },
+            { avatar: '#A569BD', nickname: '星星兜售员', time: '2026-12-17 13:30', tag: '观点', content: '看到有小朋友生日派对，好想参与进去。', likes: 233, replies: 4 },
+            { avatar: '#2C3E50', nickname: '一起看烟火', time: '2026-12-17 12:44', tag: '热门', content: '欢乐谷的每个园区各有不同主题，很棒很棒。', likes: 354, replies: 12 },
+            { avatar: '#F39C12', nickname: '西瓜味夏天', time: '2026-12-17 11:25', tag: '热议', content: '雨后的欢乐谷，空气特别好，人也不多。', likes: 198, replies: 5 },
+            { avatar: '#95A5A6', nickname: '刚喝完可乐', time: '2026-12-17 10:15', tag: '好评', content: '第二次来了，每次都有新项目惊喜。', likes: 276, replies: 8 },
+            { avatar: '#D68910', nickname: '晚安博物馆', time: '2026-12-17 09:05', tag: '理性', content: '工作人员全程微笑服务，游客体验感好。', likes: 332, replies: 10 },
+            { avatar: '#16A085', nickname: '白日梦想家', time: '2026-12-16 23:55', tag: '精彩', content: '值回票价，快乐无价，下次还来！', likes: 521, replies: 25 }
+        ];
+        // 50条评论按时间降序排列（数据已经按时间从新到旧排列）
+        const tagPool = ['热议', '理性', '热门', '观点', '精彩', '讨论', '催更', '好评'];
+        function renderComments() {
+            const container = document.getElementById('commentScroll');
+            container.innerHTML = '';
+            commentData.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'comment-item';
+                card.style.animationDelay = (index * 0.05) + 's';
+                const tag = tagPool[index % tagPool.length];
+                card.innerHTML = `
+                    <div class="comment-header">
+                        <div class="comment-avatar" style="background:${item.avatar}">${item.nickname.charAt(0)}</div>
+                        <div class="comment-nickname">${item.nickname}</div>
+                        <div class="comment-time">${item.time}</div>
+                    </div>
+                    <div class="comment-tag">${tag}</div>
+                    <div class="comment-content">${item.content}</div>
+                    <div class="comment-footer">
+                        <span class="comment-reply">↩ 回复</span>
+                        <div class="comment-stats">
+                            <span>👍 ${item.likes}</span>
+                            <span>💬 ${item.replies}</span>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            const loadMore = document.createElement('div');
+            loadMore.className = 'comment-loadmore';
+            loadMore.innerHTML = '↓ 向下滑动查看更多留言';
+            container.appendChild(loadMore);
+        }
+        renderComments();
+        // ===== 评论表单提交 =====
+        document.getElementById('commentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const input = this.querySelector('input');
+            const textarea = this.querySelector('textarea');
+            if (input.value.trim() && textarea.value.trim()) {
+                const now = new Date();
+                const pad = (n) => String(n).padStart(2, '0');
+                const timeStr = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+                const newComment = {
+                    avatar: '#FF6B35',
+                    nickname: input.value.trim(),
+                    time: timeStr,
+                    content: textarea.value.trim(),
+                    likes: 0,
+                    replies: 0
+                };
+                // 将新评论放到数组开头（时间最新）
+                commentData.unshift(newComment);
+                renderComments();
+                input.value = '';
+                textarea.value = '';
+            }
+        });
+        // ===== FAQ 手风琴交互 =====
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                const isOpen = item.classList.contains('open');
+                // 关闭所有
+                faqItems.forEach(i => i.classList.remove('open'));
+                // 如果被点击的没开，则打开它
+                if (!isOpen) {
+                    item.classList.add('open');
+                }
+            });
+        });
+    </script>
+    <!-- ===================== 结构化数据 SEO ===================== -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@graph": [{
+                "@type": "FAQPage",
+                "mainEntity": [{
+                    "@type": "Question",
+                    "name": "欢乐谷的开放时间是什么时候？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "欢乐谷通常上午9:00开园，闭园时间为18:00至22:00不等。夏季和节假日会延长开放时间，夜场活动期间可玩到22:00。冬季部分设备可能提前关闭，建议关注当天运营公告。"
+                    }
+                }, {
+                    "@type": "Question",
+                    "name": "欢乐谷有哪些必玩的过山车项目？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "欢乐谷的必玩过山车包括谷木游龙（经典木质过山车）、绝顶雄风（90度垂直俯冲）、蓝月飞车（速度型）和矿山车（家庭型）。各园区招牌不同，建议提前查看地图规划路线。"
+                    }
+                }, {
+                    "@type": "Question",
+                    "name": "欢乐谷的门票价格是多少？有优惠吗？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "成人票日常价格在200-280元之间。儿童和60岁以上老人可享半价优惠，夜场票约120-180元。年卡用户可全年无限次入园，提前在官网或App购票通常比现场购票便宜20-40元。"
+                    }
+                }, {
+                    "@type": "Question",
+                    "name": "欢乐谷适合亲子家庭游玩吗？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "欢乐谷设有专门的亲子游乐区如梦幻岛和欢乐小镇。旋转木马、弹跳车等温和项目适合低龄儿童。园区提供母婴室、婴儿车租赁、家庭洗手间，亲子套票性价比高。"
+                    }
+                }, {
+                    "@type": "Question",
+                    "name": "欢乐谷各园区有什么特色？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "深圳欢乐谷设施经典、人气旺；北京欢乐谷有亚洲最大的极速飞车；上海欢乐谷有海洋主题区；成都欢乐谷融合巴蜀文化；武汉欢乐谷有华中最高摩天轮。"
+                    }
+                }, {
+                    "@type": "Question",
+                    "name": "欢乐谷的交通路线怎么走？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "各城市欢乐谷均有地铁直达，出站步行约5-10分钟即到。园区停车场规模大，部分城市有景区专线巴士。地铁出行最便捷，可避免堵车和停车难题。"
+                    }
+                }]
+            }, {
+                "@type": "VideoObject",
+                "name": "欢乐谷过山车全程第一视角",
+                "description": "零距离感受欢乐谷90度垂直俯冲的极致快感，体验失重与速度的完美结合。",
+                "thumbnailUrl": "https://example.com/huanlegu-thumb.jpg",
+                "uploadDate": "2026-12-01",
+                "duration": "PT4M28S"
+            }, {
+                "@type": "Article",
+                "headline": "欢乐谷全新悬挂式过山车正式开放",
+                "datePublished": "2026-12-18",
+                "dateModified": "2026-12-18",
+                "author": {
+                    "@type": "Person",
+                    "name": "欢乐谷站点编辑"
+                },
+                "description": "历时两年打造，轨道总长850米，最高时速达100公里，将成为新一代必刷项目。"
+            }]
+        }
+    </script>
+</body>
+</html>
